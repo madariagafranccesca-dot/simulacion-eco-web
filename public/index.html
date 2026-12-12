@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SimulacionEcoWeb · Simulaciones económicas</title>
+  <meta name="description" content="SimulacionEcoWeb: 8 simulaciones interactivas de economía y operaciones (mercados, finanzas, inventarios, cadena de suministro y colas) para usar en clase.">
+  <meta name="theme-color" content="#1F4FB8">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="vendor/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="vendor/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="vendor/katex-0.19.1/katex.min.css">
+  <script src="vendor/chartjs-4.5.1/chart.umd.min.js"></script>
+  <script src="vendor/katex-0.19.1/katex.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+  <script defer src="vendor/alpinejs-3.17.6/cdn.min.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="SimulacionEcoWeb, ir al inicio">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M7 22 L13 15 L18 19 L25 10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>SimulacionEcoWeb</span>
+    </a>
+    <p class="topbar-note">Simulaciones de economía y operaciones</p>
+  </header>
+
+  <div class="shell">
+    <nav class="simnav" aria-label="Simulaciones" x-data>
+      <ul>
+        <li><a href="#/" :aria-current="$store.route.name === '' ? 'page' : null"><span class="nav-num" aria-hidden="true">00</span>Inicio</a></li>
+        <li><a href="#/oferta-demanda" :aria-current="$store.route.name === 'oferta-demanda' ? 'page' : null"><span class="nav-num" aria-hidden="true">01</span>Oferta y demanda</a></li>
+        <li><a href="#/interes-compuesto" :aria-current="$store.route.name === 'interes-compuesto' ? 'page' : null"><span class="nav-num" aria-hidden="true">02</span>Interés compuesto</a></li>
+        <li><a href="#/eoq" :aria-current="$store.route.name === 'eoq' ? 'page' : null"><span class="nav-num" aria-hidden="true">03</span>EOQ</a></li>
+        <li><a href="#/punto-reorden" :aria-current="$store.route.name === 'punto-reorden' ? 'page' : null"><span class="nav-num" aria-hidden="true">04</span>Punto de reorden</a></li>
+        <li><a href="#/revision" :aria-current="$store.route.name === 'revision' ? 'page' : null"><span class="nav-num" aria-hidden="true">05</span>Sistemas de revisión</a></li>
+        <li><a href="#/efecto-latigo" :aria-current="$store.route.name === 'efecto-latigo' ? 'page' : null"><span class="nav-num" aria-hidden="true">06</span>Efecto látigo</a></li>
+        <li><a href="#/beer-game" :aria-current="$store.route.name === 'beer-game' ? 'page' : null"><span class="nav-num" aria-hidden="true">07</span>Beer Game</a></li>
+        <li><a href="#/colas" :aria-current="$store.route.name === 'colas' ? 'page' : null"><span class="nav-num" aria-hidden="true">08</span>Colas</a></li>
+      </ul>
+    </nav>
+
+    <main id="contenido">
+      <noscript><p class="panel">SimulacionEcoWeb necesita JavaScript para ejecutar las simulaciones.</p></noscript>
+
+      <!-- ===================== Inicio ===================== -->
+      <section id="inicio" class="home" x-data x-show="$store.route.name === ''" aria-labelledby="h-inicio">
+        <div class="hero">
+          <p class="eyebrow mono">#/ · 8 simulaciones</p>
+          <h1 id="h-inicio" tabindex="-1">SimulacionEcoWeb</h1>
+          <p class="lead">Simulaciones interactivas de economía y operaciones para explorar en clase: mercados, finanzas, inventarios, cadena de suministro y colas. Mueve un parámetro y el modelo se recalcula al instante; con la misma semilla obtienes siempre el mismo resultado.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#/oferta-demanda">Empezar con oferta y demanda</a>
+            <a class="btn" href="#/beer-game">Jugar el Beer Game</a>
+          </div>
+        </div>
+
+        <h2 class="section-title">Simulaciones</h2>
+        <ul class="sim-cards" role="list">
+          <template x-for="v in $store.views" :key="v.route">
+            <li class="sim-card">
+              <p class="sim-card-num mono" x-text="v.num"></p>
+              <h3><a :href="'#/' + v.route" x-text="v.title"></a></h3>
+              <p x-text="v.lead"></p>
+              <p class="sim-card-route mono" aria-hidden="true" x-text="'#/' + v.route"></p>
+            </li>
+          </template>
+        </ul>
+
+        <h2 class="section-title">Cómo se usa en clase</h2>
+        <ol class="steps" role="list">
+          <li class="step"><h3>1. Plantea una pregunta</h3><p>Antes de mover nada, pide al grupo que prediga: ¿qué pasa con el precio si sube el impuesto? ¿Cuánto inventario extra exige revisar cada semana?</p></li>
+          <li class="step"><h3>2. Ejecuta y observa</h3><p>Presiona <strong>Ejecutar</strong> para ver la simulación avanzar paso a paso; pausa en los momentos clave y compara con la predicción.</p></li>
+          <li class="step"><h3>3. Cambia un parámetro a la vez</h3><p>Los indicadores y las gráficas se recalculan al instante. Las fórmulas debajo explican de dónde sale cada número.</p></li>
+          <li class="step"><h3>4. Comparte el escenario</h3><p><strong>Compartir</strong> copia un enlace con los parámetros y la semilla: quien lo abra verá exactamente las mismas gráficas. <strong>Guardar</strong> lo deja en este navegador.</p></li>
+        </ol>
+      </section>
+
+      <!-- ===================== Simulaciones ===================== -->
+      <section class="sim" data-sim="oferta-demanda" x-data="simSupplyDemand" x-show="$store.route.name === 'oferta-demanda'" x-cloak aria-labelledby="h-oferta-demanda"></section>
+
+      <section class="sim" data-sim="interes-compuesto" x-data="simCompound" x-show="$store.route.name === 'interes-compuesto'" x-cloak aria-labelledby="h-interes-compuesto"></section>
+
+      <section class="sim" data-sim="eoq" x-data="simEoq" x-show="$store.route.name === 'eoq'" x-cloak aria-labelledby="h-eoq"></section>
+
+      <section class="sim" data-sim="punto-reorden" x-data="simReorder" x-show="$store.route.name === 'punto-reorden'" x-cloak aria-labelledby="h-punto-reorden"></section>
+
+      <section class="sim" data-sim="revision" x-data="simReview" x-show="$store.route.name === 'revision'" x-cloak aria-labelledby="h-revision">
+        <template data-extra="after-charts">
+          <div class="panel table-card">
+            <h3 class="card-title">Comparación de políticas</h3>
+            <div class="table-wrap">
+              <table class="data-table compare">
+                <caption class="visually-hidden">Comparación de la revisión continua y la periódica con la misma demanda</caption>
+                <thead><tr><th scope="col">Indicador</th><th scope="col">Continua (Q, ROP)</th><th scope="col">Periódica (T, S)</th></tr></thead>
+                <tbody>
+                  <template x-for="row in (rev, result ? view.rows(result, params, t) : [])" :key="row[0]">
+                    <tr><th scope="row" x-text="row[0]"></th><td x-text="row[1]"></td><td x-text="row[2]"></td></tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </template>
+      </section>
+
+      <section class="sim" data-sim="efecto-latigo" x-data="simBullwhip" x-show="$store.route.name === 'efecto-latigo'" x-cloak aria-labelledby="h-efecto-latigo">
+        <template data-extra="after-charts">
+          <div class="panel">
+            <h3 class="card-title">Amplificación por eslabón</h3>
+            <p class="muted small">Var(pedidos) / Var(demanda del cliente). El ancho de cada barra es proporcional a ln(1 + razón) para que quepan las cuatro.</p>
+            <ul class="amp-bars" role="list">
+              <template x-for="(b, i) in (rev, result ? view.bars(result, t) : [])" :key="b.name">
+                <li class="amp-row">
+                  <span class="amp-name" x-text="b.name"></span>
+                  <span class="amp-track" aria-hidden="true"><span class="amp-fill" :class="'amp-' + i" :style="'width:' + b.width + '%'"></span></span>
+                  <span class="amp-val mono" x-text="isFinite(b.ratio) ? '×' + b.ratio.toLocaleString('es-MX', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '—'"></span>
+                </li>
+              </template>
+            </ul>
+          </div>
+        </template>
+      </section>
+
+      <section class="sim" data-sim="beer-game" x-data="simBeerGame" x-show="$store.route.name === 'beer-game'" x-cloak aria-labelledby="h-beer-game">
+        <template data-extra="after-toolbar">
+          <div class="mode-bar">
+            <div class="segmented" role="group" aria-label="Modo de juego">
+              <button type="button" class="seg" :aria-pressed="mode === 'auto' ? 'true' : 'false'" @click="setMode('auto')">Automático</button>
+              <button type="button" class="seg" :aria-pressed="mode === 'player' ? 'true' : 'false'" @click="setMode('player')">Jugar como minorista</button>
+            </div>
+            <template x-if="mode === 'player'">
+              <form class="player" @submit.prevent="sendOrder()">
+                <p class="player-info" x-show="playerInfo && player.length < N">
+                  Semana <strong class="mono" x-text="playerInfo?.week"></strong>: demanda del consumidor <strong class="mono" x-text="playerInfo?.demand"></strong> cajas · tu inventario <strong class="mono" x-text="playerInfo?.inv"></strong> · pendientes <strong class="mono" x-text="playerInfo?.back"></strong>
+                </p>
+                <p class="player-info" x-show="player.length >= N">Juego terminado. Presiona Reiniciar para jugar otra vez.</p>
+                <label for="beer-order">Tu pedido esta semana (cajas)</label>
+                <input id="beer-order" type="number" min="0" max="99" step="1" inputmode="numeric" x-model.number="nextOrder" :disabled="player.length >= N">
+                <button type="submit" class="btn btn-primary" :disabled="player.length >= N">Enviar pedido</button>
+              </form>
+            </template>
+          </div>
+        </template>
+        <template data-extra="before-charts">
+          <div class="panel">
+            <h3 class="card-title">Cadena de suministro <span class="muted mono small" x-text="'· semana ' + t"></span></h3>
+            <div class="beer-chain" x-init="mountChain($el)"></div>
+            <p class="small muted chain-note">Los pedidos viajan hacia la fábrica (→) y los envíos hacia el minorista (←), con 1 y 2 semanas de retraso. Barras: inventario (azul) y pedidos pendientes (naranja).</p>
+            <p class="visually-hidden" x-text="chainText"></p>
+          </div>
+        </template>
+      </section>
+
+      <section class="sim" data-sim="colas" x-data="simQueues" x-show="$store.route.name === 'colas'" x-cloak aria-labelledby="h-colas">
+        <template data-extra="before-charts">
+          <div class="panel">
+            <h3 class="card-title">Fila en la hora actual</h3>
+            <div class="queue-lane" x-init="mountLane($el)"></div>
+            <p class="lane-text small" x-text="laneText"></p>
+          </div>
+        </template>
+        <template data-extra="after-charts">
+          <div class="panel line-panel">
+            <h3 class="card-title">Línea de producción en serie</h3>
+            <ul class="kpis kpis-4" role="list">
+              <template x-for="k in lineKpis" :key="k.label">
+                <li class="kpi" :class="k.tone ? 'kpi-' + k.tone : ''">
+                  <p class="kpi-label" x-text="k.label"></p>
+                  <p class="kpi-value mono" x-text="k.value"></p>
+                  <p class="kpi-note" x-text="k.note"></p>
+                </li>
+              </template>
+            </ul>
+            <ul class="stations" role="list">
+              <template x-for="s in stations" :key="s.name">
+                <li class="station" :class="{ 'is-bottleneck': s.bottleneck }">
+                  <div class="station-head">
+                    <h4 x-text="s.name"></h4>
+                    <span class="badge badge-warn" x-show="s.bottleneck">Cuello de botella</span>
+                  </div>
+                  <p class="small muted">Capacidad <span class="mono" x-text="s.mu.toLocaleString('es-MX', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + ' u/h'"></span></p>
+                  <div class="util-track" role="meter" aria-label="Utilización" :aria-valuenow="Math.round(s.util * 100)" aria-valuemin="0" aria-valuemax="100" :aria-valuetext="Math.round(s.util * 1000) / 10 + ' %'">
+                    <span class="util-fill" :class="{ over: s.util >= 1 }" :style="'width:' + s.width + '%'"></span>
+                  </div>
+                  <p class="small"><span class="mono" x-text="(s.util * 100).toLocaleString('es-MX', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + ' %'"></span> de utilización ·
+                    L = <span class="mono" x-text="isFinite(s.L) ? s.L.toLocaleString('es-MX', {maximumFractionDigits: 2}) : '∞'"></span> ·
+                    W = <span class="mono" x-text="isFinite(s.W) ? (s.W * 60).toLocaleString('es-MX', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + ' min' : '∞'"></span></p>
+                </li>
+              </template>
+            </ul>
+          </div>
+        </template>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>SimulacionEcoWeb · simulaciones reproducibles con semilla · sin cuentas ni servidores: tus escenarios se guardan en este navegador.</p>
+  </footer>
+
+  <div class="toast" x-data role="status" aria-live="polite" :class="{ 'is-visible': $store.toast.msg }"><span x-text="$store.toast.msg"></span></div>
+
+  <!-- ===================== Anatomía común de cada simulación ===================== -->
+  <template id="tpl-sim">
+    <header class="sim-head">
+      <p class="eyebrow mono"><span x-text="'#/' + view.route"></span> · <span x-text="view.num"></span></p>
+      <h1 :id="'h-' + view.route" tabindex="-1" x-text="view.title"></h1>
+      <p class="lead" x-text="view.lead"></p>
+    </header>
+
+    <div class="toolbar" role="toolbar" aria-label="Controles de la simulación">
+      <div class="toolbar-group">
+        <button type="button" class="btn btn-primary" @click="play()" :disabled="!can.play">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+          <span>Ejecutar</span>
+        </button>
+        <button type="button" class="btn" @click="pause()" :disabled="!can.pause">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg>
+          <span>Pausar</span>
+        </button>
+        <button type="button" class="btn" @click="reset()" :disabled="!can.reset">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5a7 7 0 1 1-6.6 4.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4 4v6h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Reiniciar</span>
+        </button>
+        <span class="chip" :class="'chip-' + chipTone" role="status" aria-live="polite" x-text="chipText"></span>
+      </div>
+      <div class="toolbar-group">
+        <template x-if="seedDef">
+          <label class="seed">
+            <span>Semilla</span>
+            <input type="number" :min="seedDef.min" :max="seedDef.max" step="1" inputmode="numeric" :value="params.seed" @change="setSeed($event.target.value)" :aria-describedby="hid(seedDef)">
+            <span class="visually-hidden" :id="hid(seedDef)" x-text="seedDef.help"></span>
+          </label>
+        </template>
+        <button type="button" class="btn btn-ghost btn-secondary" @click="restoreDefaults()" aria-label="Valores por defecto">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h10M4 12h16M4 17h7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="17" cy="7" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="14" cy="17" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span class="btn-label">Valores por defecto</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-secondary" @click="save()" aria-label="Guardar">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h12v16l-6-4-6 4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+          <span class="btn-label">Guardar</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-secondary" @click="share()" aria-label="Compartir">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span class="btn-label">Compartir</span>
+        </button>
+      </div>
+    </div>
+
+    <div data-slot="after-toolbar"></div>
+
+    <div class="sim-layout">
+      <section class="panel params" :aria-labelledby="'p-' + view.route">
+        <h2 class="card-title" :id="'p-' + view.route">Parámetros</h2>
+        <template x-for="def in sliderDefs" :key="def.key">
+          <div class="field">
+            <template x-if="def.type === 'boolean'">
+              <div class="field-check">
+                <input type="checkbox" :id="fid(def)" x-model="params[def.key]" :aria-describedby="hid(def)">
+                <label :for="fid(def)" x-text="def.label"></label>
+              </div>
+            </template>
+            <template x-if="def.type === 'select'">
+              <div>
+                <div class="field-head">
+                  <label :for="fid(def)" x-text="def.label"></label>
+                  <output :for="fid(def)" class="mono" x-text="display(def)"></output>
+                </div>
+                <select :id="fid(def)" x-model.number="params[def.key]" :aria-describedby="hid(def)">
+                  <template x-for="o in def.options" :key="o.value">
+                    <option :value="o.value" x-text="o.label" :selected="o.value === params[def.key]"></option>
+                  </template>
+                </select>
+              </div>
+            </template>
+            <template x-if="!def.type || def.type === 'range'">
+              <div>
+                <div class="field-head">
+                  <label :for="fid(def)" x-text="def.label"></label>
+                  <output :for="fid(def)" class="mono" x-text="display(def)"></output>
+                </div>
+                <input type="range" :id="fid(def)" :min="def.min" :max="def.max" :step="def.step" x-model.number="params[def.key]" :aria-describedby="hid(def)" :aria-valuetext="display(def)">
+                <div class="range-ends mono" aria-hidden="true"><span x-text="def.min.toLocaleString('es-MX')"></span><span x-text="def.max.toLocaleString('es-MX')"></span></div>
+              </div>
+            </template>
+            <p class="help" :id="hid(def)" x-text="def.help"></p>
+          </div>
+        </template>
+      </section>
+
+      <div class="results">
+        <h2 class="visually-hidden">Resultados</h2>
+        <ul class="kpis" role="list">
+          <template x-for="k in kpis" :key="k.label">
+            <li class="kpi" :class="k.tone ? 'kpi-' + k.tone : ''">
+              <p class="kpi-label" x-text="k.label"></p>
+              <p class="kpi-value mono" x-text="k.value"></p>
+              <p class="kpi-note" x-text="k.note"></p>
+            </li>
+          </template>
+        </ul>
+
+        <div data-slot="before-charts"></div>
+
+        <template x-for="c in view.charts" :key="c.id">
+          <figure class="panel chart-card">
+            <figcaption class="card-title" x-text="c.title"></figcaption>
+            <div class="chart-box">
+              <canvas role="img" :aria-label="ariaFor(c.id)" x-init="mountChart(c.id, $el)"></canvas>
+            </div>
+            <details class="chart-table" @toggle="toggleTable(c.id, $el.querySelector('.table-wrap'), $el.open)">
+              <summary>Ver datos de la gráfica como tabla</summary>
+              <div class="table-wrap" tabindex="0" :aria-label="'Tabla: ' + c.title"></div>
+            </details>
+          </figure>
+        </template>
+
+        <div data-slot="after-charts"></div>
+      </div>
+    </div>
+
+    <section class="panel formulas" :aria-labelledby="'f-' + view.route">
+      <h2 class="card-title" :id="'f-' + view.route">Fórmulas</h2>
+      <div class="formula-grid">
+        <template x-for="f in view.formulas" :key="f.tex">
+          <figure class="formula">
+            <figcaption x-text="f.label"></figcaption>
+            <div class="tex" x-init="renderTex($el, f.tex)"></div>
+          </figure>
+        </template>
+      </div>
+    </section>
+
+    <div class="explain">
+      <article class="panel explain-card"><h2 class="card-title">¿Qué simula?</h2><p x-text="view.cards.que"></p></article>
+      <article class="panel explain-card"><h2 class="card-title">Parámetros</h2><p x-text="view.cards.parametros"></p></article>
+      <article class="panel explain-card"><h2 class="card-title">Efectos</h2><p x-text="view.cards.efectos"></p></article>
+      <article class="panel explain-card"><h2 class="card-title">Utilidad en los negocios</h2><p x-text="view.cards.utilidad"></p></article>
+    </div>
+
+    <details class="panel scenarios">
+      <summary>Escenarios guardados <span class="mono" x-text="'(' + scenarios.length + ')'"></span></summary>
+      <p class="small muted" x-show="!scenarios.length">Todavía no hay escenarios. Usa Guardar para conservar los parámetros actuales en este navegador (máximo 50).</p>
+      <ul class="scenario-list" role="list">
+        <template x-for="s in scenarios" :key="s.id">
+          <li>
+            <span><strong x-text="s.nombre"></strong> <span class="small muted" x-text="scenarioDate(s)"></span></span>
+            <span class="scenario-actions">
+              <button type="button" class="btn btn-small" @click="loadScenario(s)" :aria-label="'Cargar ' + s.nombre">Cargar</button>
+              <button type="button" class="btn btn-small btn-ghost" @click="removeScenario(s)" :aria-label="'Eliminar ' + s.nombre">Eliminar</button>
+            </span>
+          </li>
+        </template>
+      </ul>
+    </details>
+  </template>
+</body>
+</html>
