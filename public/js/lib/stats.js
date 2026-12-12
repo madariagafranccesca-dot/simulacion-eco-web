@@ -1,4 +1,4 @@
-// Estadística básica. Portado sin cambios de sims-reference.js.
+// Estadística básica. Portado sin cambios de docs/sims-reference.js.
 
 export function mean(a) { return a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0; }
 

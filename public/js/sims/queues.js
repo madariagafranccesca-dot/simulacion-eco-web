@@ -1,4 +1,4 @@
-// 08 · Teoría de colas y cuellos de botella. Modelos portados sin cambios de sims-reference.js.
+// 08 · Teoría de colas y cuellos de botella. Modelos portados sin cambios de docs/sims-reference.js.
 // Tasas por hora; la UI muestra los tiempos en minutos (× 60).
 import { mulberry32, expo } from '../lib/random.js';
 import { factorial as fact } from '../lib/stats.js';

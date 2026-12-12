@@ -1,4 +1,4 @@
-// 01 · Oferta y demanda. Modelo portado sin cambios de sims-reference.js.
+// 01 · Oferta y demanda. Modelo portado sin cambios de docs/sims-reference.js.
 
 export const PARAMS = [
   { key: 'a', label: 'Demanda máxima', min: 40, max: 200, step: 1, default: 100, unit: 'unidades', help: 'Cantidad demandada cuando el precio es $0 (intercepto de la demanda).' },

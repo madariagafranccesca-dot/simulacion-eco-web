@@ -1,4 +1,4 @@
-// 02 · Interés compuesto y decisiones financieras. Modelo portado sin cambios de sims-reference.js.
+// 02 · Interés compuesto y decisiones financieras. Modelo portado sin cambios de docs/sims-reference.js.
 
 export const PARAMS = [
   { key: 'pv', label: 'Capital inicial', min: 0, max: 100000, step: 500, default: 10000, unit: '$', help: 'Monto que se invierte hoy (valor presente).' },

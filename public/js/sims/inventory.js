@@ -1,5 +1,5 @@
 // Inventario con demanda variable (compartido por 04 · Punto de reorden y 05 · Sistemas de revisión).
-// Portado sin cambios de sims-reference.js.
+// Portado sin cambios de docs/sims-reference.js.
 import { mulberry32, normal } from '../lib/random.js';
 import { invNorm, mean } from '../lib/stats.js';
 

@@ -1,5 +1,5 @@
 // Generadores pseudoaleatorios con semilla y distribuciones.
-// Portado sin cambios de sims-reference.js: misma semilla → mismo resultado.
+// Portado sin cambios de docs/sims-reference.js: misma semilla → mismo resultado.
 // No se usa el generador global del navegador: toda aleatoriedad entra por una semilla.
 
 /** PRNG mulberry32: devuelve una función que produce números en [0, 1). */

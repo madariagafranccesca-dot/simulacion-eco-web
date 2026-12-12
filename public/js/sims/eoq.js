@@ -1,4 +1,4 @@
-// 03 · Cantidad económica de pedido (EOQ). Modelo portado sin cambios de sims-reference.js.
+// 03 · Cantidad económica de pedido (EOQ). Modelo portado sin cambios de docs/sims-reference.js.
 
 export const PARAMS = [
   { key: 'D', label: 'Demanda anual', min: 100, max: 10000, step: 50, default: 1200, unit: 'u/año', help: 'Unidades que se consumen en un año, a ritmo constante.' },

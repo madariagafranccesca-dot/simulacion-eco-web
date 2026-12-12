@@ -1,4 +1,4 @@
-// 06 · Efecto látigo. Modelo portado sin cambios de sims-reference.js.
+// 06 · Efecto látigo. Modelo portado sin cambios de docs/sims-reference.js.
 import { mulberry32, normal } from '../lib/random.js';
 import { mean, variance } from '../lib/stats.js';
 
